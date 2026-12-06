@@ -636,6 +636,7 @@ footer .langs{background:transparent;border-color:#33504a}
    <a href="#gallery" data-i="nav4">Qalereya</a>
    <a href="#appointment" data-i="nav5">Qəbul</a>
    <a href="#contact" data-i="nav6">Əlaqə</a>
+   <a href="/en/blog/" data-i="nav7" class="blog-link">Bloq</a>
   </nav>
   <div class="nav-right">
    <div class="langs" role="group" aria-label="Language">
@@ -1006,7 +1007,7 @@ const PRODUCTS = [
 const PETS = { az:["Pişik","İt","Quş","Gəmirici","Digər"], ru:["Кошка","Собака","Птица","Грызун","Другое"], en:["Cat","Dog","Bird","Rodent","Other"] };
 
 const T = {
- az:{brandSub:"BAYTARLIQ KLİNİKASI",nav1:"Xidmətlər",nav2:"Məhsullar",nav3:"Haqqımızda",nav4:"Qalereya",nav5:"Qəbul",nav6:"Əlaqə",
+ az:{brandSub:"BAYTARLIQ KLİNİKASI",nav1:"Xidmətlər",nav2:"Məhsullar",nav3:"Haqqımızda",nav4:"Qalereya",nav5:"Qəbul",nav6:"Əlaqə",nav7:"Bloq",
   heroEyebrow:"Baytarlıq klinikası",heroTitle:"Dostlarınızın sağlamlığı — <em>qayğılı əllərdə</em>",heroLead:"Pişiklər, itlər və digər ev heyvanları üçün müayinə, peyvənd, müalicə və cərrahiyyə. Hər bir heyvana sevgi və diqqətlə yanaşırıq.",
   ctaBook:"Qəbula yazıl",b1:"Sevgi ilə müalicə",b2:"Təcrübəli həkim",b3:"Baytarlıq apteki",f1t:"Peyvənd",f1s:"Pişik və itlər üçün",f2t:"Onlayn qəbul",f2s:"Rahat və sürətli",
   svcTitle:"Hər ehtiyac üçün <em>peşəkar qayğı</em>",svcLead:"Profilaktikadan cərrahiyyəyə qədər — dostunuzun sağlam və xoşbəxt həyatı üçün lazım olan hər şey.",
@@ -1019,7 +1020,7 @@ const T = {
   dTitle:"Müraciətiniz hazırdır!",dText:"Göndərmək üçün WhatsApp düyməsini basın. Klinika sizinlə əlaqə saxlayacaq.",dWa:"WhatsApp ilə göndər",dCopy:"Mətni kopyala",dCopied:"Kopyalandı ✓",dBack:"← Formaya qayıt",
   ctTitle:"Bizimlə <em>əlaqə</em>",ctPhone:"Telefon",ctAddr:"Ünvan",ctHours:"İş saatları",copy:"Svetlana-T Baytarlıq Klinikası. Bütün hüquqlar qorunur.",
   msg:{hi:"Salam! Qəbula yazılmaq istəyirəm.",name:"Ad",phone:"Telefon",pet:"Heyvan",petName:"Heyvanın adı",service:"Xidmət",date:"Tarix",time:"Saat",note:"Qeyd"}},
- ru:{brandSub:"ВЕТЕРИНАРНАЯ КЛИНИКА",nav1:"Услуги",nav2:"Товары",nav3:"О нас",nav4:"Галерея",nav5:"Запись",nav6:"Контакты",
+ ru:{brandSub:"ВЕТЕРИНАРНАЯ КЛИНИКА",nav1:"Услуги",nav2:"Товары",nav3:"О нас",nav4:"Галерея",nav5:"Запись",nav6:"Контакты",nav7:"Блог",
   heroEyebrow:"Ветеринарная клиника",heroTitle:"Здоровье ваших питомцев — <em>в заботливых руках</em>",heroLead:"Осмотр, вакцинация, лечение и хирургия для кошек, собак и других домашних животных. К каждому пациенту — с любовью и вниманием.",
   ctaBook:"Записаться на приём",b1:"Лечим с любовью",b2:"Опытный врач",b3:"Ветаптека",f1t:"Вакцинация",f1s:"Для кошек и собак",f2t:"Онлайн-запись",f2s:"Быстро и удобно",
   svcTitle:"Профессиональная <em>забота</em> для каждого",svcLead:"От профилактики до хирургии — всё, что нужно для здоровой и счастливой жизни вашего друга.",
@@ -1032,7 +1033,7 @@ const T = {
   dTitle:"Заявка готова!",dText:"Нажмите кнопку WhatsApp, чтобы отправить. Клиника свяжется с вами.",dWa:"Отправить в WhatsApp",dCopy:"Скопировать текст",dCopied:"Скопировано ✓",dBack:"← Вернуться к форме",
   ctTitle:"<em>Контакты</em>",ctPhone:"Телефон",ctAddr:"Адрес",ctHours:"Часы работы",copy:"Ветеринарная клиника Svetlana-T. Все права защищены.",
   msg:{hi:"Здравствуйте! Хочу записаться на приём.",name:"Имя",phone:"Телефон",pet:"Животное",petName:"Кличка",service:"Услуга",date:"Дата",time:"Время",note:"Комментарий"}},
- en:{brandSub:"VETERINARY CLINIC",nav1:"Services",nav2:"Products",nav3:"About",nav4:"Gallery",nav5:"Appointment",nav6:"Contact",
+ en:{brandSub:"VETERINARY CLINIC",nav1:"Services",nav2:"Products",nav3:"About",nav4:"Gallery",nav5:"Appointment",nav6:"Contact",nav7:"Blog",
   heroEyebrow:"Veterinary clinic",heroTitle:"Your pet's health — <em>in caring hands</em>",heroLead:"Check-ups, vaccinations, treatment and surgery for cats, dogs and other pets. Every patient is treated with love and attention.",
   ctaBook:"Book an appointment",b1:"Care with love",b2:"Experienced vet",b3:"Vet pharmacy",f1t:"Vaccination",f1s:"For cats and dogs",f2t:"Online booking",f2s:"Quick and easy",
   svcTitle:"Professional <em>care</em> for every need",svcLead:"From prevention to surgery — everything your friend needs for a healthy, happy life.",
@@ -1094,6 +1095,7 @@ function render(){
   document.documentElement.lang = lang;
   $$("[data-i]").forEach(el => { const k = el.dataset.i; if(t[k] == null) return; el.hasAttribute("data-html") ? el.innerHTML = t[k] : el.textContent = t[k]; });
   $$(".langs [data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  $$(".blog-link").forEach(a => a.setAttribute("href", lang === "az" ? "/bloq/" : "/" + lang + "/blog/"));
   document.title = lang === "ru" ? "Ветеринарная клиника Svetlana-T — Баку | Ветеринар, прививки, УЗИ" : lang === "en" ? "Svetlana-T Veterinary Clinic — Baku | Vet, vaccinations, ultrasound" : "Svetlana-T Baytarlıq Klinikası — Bakı | Baytar həkim, peyvənd, UZİ";
 
   $("#svcGrid").innerHTML = SERVICES.map(s => `<a class="card reveal in svc-link" data-id="${s.id}" href="${CONFIG.booking}" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-${s.ic}"/></svg></div><h3>${s[lang][0]}</h3><p>${s[lang][1]}</p><span class="go">${T[lang].ctaBook} →</span></a>`).join("");
