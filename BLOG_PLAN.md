@@ -35,12 +35,12 @@ that helps them care for their pet and know when to come to the clinic.
 ## Written
 
 - 2026-12-06 baytara-ilk-vizit (first vet visit: how to prepare)
+- 2026-12-07 pisik-peyvend-cedveli (cat vaccinations: why, which diseases, how the schedule usually works)
+- 2026-12-07 it-peyvend-cedveli (dog vaccinations incl. rabies: general schedule, booster idea)
+- 2026-12-07 bire-ve-gene (fleas and ticks: signs, why year-round prevention, see a vet for products)
 
 ## Topics to write (in this order)
 
-- pisik-peyvend-cedveli (cat vaccinations: why, which diseases, how the schedule usually works)
-- it-peyvend-cedveli (dog vaccinations incl. rabies: general schedule, booster idea)
-- bire-ve-gene (fleas and ticks: signs, why year-round prevention, see a vet for products)
 - qurd-dermani (worming: why indoor pets need it too, signs of worms)
 - sterilizasiya-suallar (spay/neuter: common questions, recovery care at home)
 - emeliyyatdan-sonra-qulluq (care after surgery: collar, wound, rest, warning signs)
