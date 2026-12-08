@@ -3,8 +3,8 @@
  "short_name": "Svetlana-T",
  "start_url": "/",
  "display": "browser",
- "background_color": "#000000",
- "theme_color": "#e11d2e",
+ "background_color": "#f7fbf3",
+ "theme_color": "#2f8550",
  "icons": [
   {
    "src": "/favicon-192.png",
