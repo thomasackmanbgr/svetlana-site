@@ -1215,7 +1215,9 @@ renderSchedule(); setInterval(renderSchedule, 60000);
 const PET_IC = { c:"🐱", d:"🐶", b:"🦜" };
 const PS = { q:"", f:"all" };
 const norm = v => (v || "").toLocaleLowerCase().replace(/[ə]/g,"e").replace(/[ı]/g,"i").replace(/[ö]/g,"o").replace(/[ü]/g,"u").replace(/[ş]/g,"s").replace(/[ç]/g,"c").replace(/[ğ]/g,"g").replace(/ё/g,"е");
-const PS_ALL = PRODUCTS.flatMap((c, ci) => c.items.map(x => ({ x, ci, hay: norm([x.n, x.az, x.ru, x.en, c.az[0], c.ru[0], c.en[0], ...c.az[2]].join(" ")) })));
+// product names are often only in Azerbaijani: add Russian/English words so "шампунь" or "carrier" still finds them
+const PS_KW = { sampun:"шампунь shampoo", dasiyici:"переноска carrier", "yem qabi":"миска bowl", goz:"глаза eyes", "mukafat yemi":"лакомство treat", tutuqus:"попугай parrot", yagi:"масло oil" };
+const PS_ALL = PRODUCTS.flatMap((c, ci) => c.items.map(x => { let hay = norm([x.n, x.az, x.ru, x.en, c.az[0], c.ru[0], c.en[0]].join(" ")); Object.entries(PS_KW).forEach(([k, v]) => { if(hay.includes(k)) hay += " " + norm(v); }); return { x, ci, hay }; }));
 function renderSearch(){
   const t = T[lang];
   $("#pq").placeholder = t.pSearch;
