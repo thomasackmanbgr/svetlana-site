@@ -22,12 +22,14 @@ Yes, usually. The panleukopenia virus is very hardy and can come into your home 
 
 ## How a kitten's schedule usually works
 
-In the first weeks, kittens get protective antibodies from their mother's milk. These fade over time, but while they're present they can stop a vaccine from working properly. That's why kittens are vaccinated several times rather than once:
+In the first weeks, kittens get protective antibodies from their mother's milk. These fade over time, but while they're present they can stop a vaccine from working properly. That's why kittens are vaccinated several times rather than once.
 
-- Vaccinations usually start at **6–8 weeks** of age.
-- They're repeated every **2–4 weeks** until the kitten is about **16 weeks old or a little older**.
-- A **booster** is then usually given at 6 months or 1 year.
-- After that, your vet decides how often your adult cat needs boosters, depending on the type of vaccine and your cat's lifestyle.
+The schedule our vet, Svetlana khanum, recommends:
+
+- **First vaccine** at about **2 months**, when the kitten weighs **around 1 kg or close to it**.
+- **Second vaccine (booster)** **21–28 days** after the first.
+- **Annual vaccine** **9 months** after the second.
+- Then **once a year**, at roughly the same time each year.
 
 A kitten isn't considered fully protected until the course is complete, so in the meantime it's best to keep them away from animals whose vaccination status you don't know.
 

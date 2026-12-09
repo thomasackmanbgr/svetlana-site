@@ -377,6 +377,23 @@ button.prod{display:flex;flex-direction:column;text-align:left;border:0;padding:
 .pc-tx small{display:block;color:var(--muted);font-size:.87rem;margin-top:.2rem;line-height:1.45}
 .pc-tx em{display:block;font-style:normal;font-size:.82rem;margin-top:.35rem;letter-spacing:.1em}
 .pc .zoom{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:1rem;color:var(--ink);box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}
+[hidden]{display:none!important}
+.psearch{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:-16px 0 28px}
+.pq{flex:1 1 340px;display:flex;align-items:center;gap:.6rem;background:#fff;border:1.5px solid #dce7db;border-radius:999px;padding:.2rem .5rem .2rem 1.1rem;transition:.2s}
+.pq:focus-within{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-l)}
+.pq svg{width:20px;height:20px;color:var(--muted);flex-shrink:0}
+.pq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1rem;padding:.75rem 0;color:var(--ink)}
+.pq input::-webkit-search-cancel-button{display:none}
+.pq button{border:0;background:var(--teal-l);color:var(--teal);width:34px;height:34px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.pchips{display:flex;flex-wrap:wrap;gap:.4rem}
+.pchips button{border:1.5px solid #dce7db;background:#fff;border-radius:999px;padding:.55rem 1rem;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--ink-2)}
+.pchips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.psr-n{font-weight:700;color:var(--ink-2);margin-bottom:1rem}
+.psr .pm-cards{columns:3 260px}
+.psr .pc-tx i{display:block;font-style:normal;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.2rem}
+.psr .th{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#fff;flex-shrink:0}
+.psr .pm-rows{margin-top:.6rem}.psr .pm-rows small{display:block;color:var(--muted);font-size:.86rem}
+.pet-note{margin-top:.6rem;font-size:.85rem;color:var(--muted);font-weight:600}
 .pm-rows{list-style:none;display:grid;gap:.6rem;margin-top:.2rem}
 .pm-rows li{display:flex;gap:.9rem;align-items:center;padding:.9rem 1rem;border-radius:16px;background:var(--cream)}
 .lb img{max-height:94vh}
@@ -507,7 +524,7 @@ footer .langs{background:transparent;border-color:#33504a}
    <div class="reveal">
     <span class="eyebrow" data-i="heroEyebrow">Baytarlıq klinikası</span>
     <h1 data-i="heroTitle" data-html>Dostlarınızın sağlamlığı — <em>qayğılı əllərdə</em></h1>
-    <p class="lead" data-i="heroLead">Pişiklər, itlər və digər ev heyvanları üçün müayinə, peyvənd, müalicə və cərrahiyyə. Hər bir heyvana sevgi və diqqətlə yanaşırıq.</p>
+    <p class="lead" data-i="heroLead">Pişik və itlər üçün müayinə, peyvənd, müalicə və cərrahiyyə. Hər bir heyvana sevgi və diqqətlə yanaşırıq.</p>
     <div class="hero-cta" id="heroCta">
      <a href="https://svetlanat2452.setmore.com" target="_blank" rel="noopener" class="btn btn-primary btn-lg setmore"><svg><use href="#i-cal"/></svg><span data-i="ctaBook">Qəbula yazıl</span></a>
      <div class="mini">
@@ -551,6 +568,11 @@ footer .langs{background:transparent;border-color:#33504a}
     <div><span class="eyebrow" data-i="nav2">Məhsullar</span><h2 data-i="prdTitle" data-html>Klinikamızın <em>apteki və mağazası</em></h2></div>
     <p class="lead" data-i="prdLead">Həkim tərəfindən seçilmiş keyfiyyətli yemlər, dərmanlar və qulluq vasitələri.</p>
    </div>
+   <div class="psearch reveal">
+    <label class="pq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pq" autocomplete="off"><button type="button" id="pqX" aria-label="Clear" hidden>×</button></label>
+    <div class="pchips" id="pchips"></div>
+   </div>
+   <div class="psr" id="psr" hidden><p class="psr-n" id="psrN"></p><div id="psrList"></div></div>
    <div class="grid3" id="prdGrid"></div>
    <div class="note reveal"><svg><use href="#i-info"/></svg><span data-i="prdNote">Məhsulun mövcudluğunu və qiymətini zəng edərək və ya Instagram vasitəsilə dəqiqləşdirin.</span></div>
   </div>
@@ -610,6 +632,7 @@ footer .langs{background:transparent;border-color:#33504a}
       <h3 data-i="bk1">Nə üçün gəlirsiniz?</h3>
       <label data-i="fPet">Heyvanın növü</label>
       <div class="pets" id="pets"></div>
+      <p class="pet-note" data-i="petNote">Həkim yalnız pişik və itləri qəbul edir.</p>
       <label style="margin-top:1.1rem" data-i="fService">Xidmət</label>
       <div class="svc-list" id="svcList"></div>
      </div>
@@ -747,10 +770,10 @@ const SERVICES = [
   {id:"skin", min:30, ic:"skin",   az:["Dəri xəstəlikləri","Qaşınma və dermatitin müayinəsi, Vud lampası ilə yoxlama."], ru:["Дерматология","Диагностика зуда и дерматитов, осмотр под лампой Вуда."], en:["Skin problems","Itch and dermatitis diagnosis, including a Wood's lamp check."]},
   {id:"steril", min:null, ic:"cut",    az:["Sterilizasiya və kastrasiya","Pişik və itlər üçün, kriptorxların kastrasiyası daxil olmaqla."], ru:["Стерилизация и кастрация","Для кошек и собак, включая кастрацию крипторхов."], en:["Spaying & neutering","For cats and dogs, including cryptorchid neutering."]},
   {id:"surgery", min:null, ic:"heart",  az:["Cərrahiyyə","Yad cismin çıxarılması, şişlərin və hematomaların əməliyyatı."], ru:["Хирургия","Удаление инородных тел, новообразований и гематом."], en:["Surgery","Removal of foreign bodies, tumours and haematomas."]},
-  {id:"dental", min:null, ic:"tooth",  az:["Diş baxımı","Ultrasəs skaleri ilə diş daşlarının təmizlənməsi."], ru:["Стоматология","Чистка зубного камня ультразвуковым скалером."], en:["Dental care","Ultrasonic scaling to remove tartar."]},
+  {id:"dental", min:null, ic:"tooth",  az:["Diş baxımı","Ultrasəs skaleri ilə diş daşlarının təmizlənməsi, dişlərin çıxarılması."], ru:["Стоматология","Чистка зубного камня ультразвуковым скалером, удаление зубов."], en:["Dental care","Ultrasonic scaling to remove tartar, tooth extraction."]},
   {id:"parasite", min:20, ic:"bug",    az:["Parazitlərə qarşı müalicə","Birə, gənə və qurdlara qarşı müalicə və profilaktika."], ru:["Лечение от паразитов","Лечение и профилактика блох, клещей и глистов."], en:["Parasite treatment","Treatment and prevention of fleas, ticks and worms."]},
   {id:"drip", min:30, ic:"drip",   az:["İynə və sistem","Həkim təyinatı ilə iynələr və sistem (damcı) köçürülməsi."], ru:["Уколы и капельницы","Инъекции и капельницы по назначению врача."], en:["Injections & IV drips","Injections and IV therapy as prescribed."]},
-  {id:"groom", min:30, ic:"comb",   az:["Gigiyenik qulluq","Tükün qırxılması, dırnaqların kəsilməsi, paranal vəzilərin təmizlənməsi."], ru:["Гигиенический уход","Стрижка шерсти и когтей, чистка параанальных желёз."], en:["Grooming & hygiene","Clipping, nail trims and anal gland cleaning."]}
+  {id:"groom", min:30, ic:"comb",   az:["Gigiyenik qulluq","Tükün qırxılması, dırnaqların kəsilməsi, qulaqların təmizlənməsi, paranal vəzilərin təmizlənməsi."], ru:["Гигиенический уход","Стрижка шерсти и когтей, чистка ушей, чистка параанальных желёз."], en:["Grooming & hygiene","Clipping, nail trims, ear cleaning and anal gland cleaning."]}
 ];
 
 // Each category can show a photo instead of the icon: add  img:"/images/products/food.jpg"
@@ -849,11 +872,11 @@ const PRODUCTS = [
    ]}
 ];
 
-const PETS = { az:["Pişik","İt","Quş","Gəmirici","Digər"], ru:["Кошка","Собака","Птица","Грызун","Другое"], en:["Cat","Dog","Bird","Rodent","Other"] };
+const PETS = { az:["Pişik","İt"], ru:["Кошка","Собака"], en:["Cat","Dog"] };   // the doctor sees cats and dogs only
 
 const T = {
  az:{brandSub:"BAYTARLIQ KLİNİKASI",nav1:"Xidmətlər",nav2:"Məhsullar",nav3:"Haqqımızda",nav4:"Qalereya",nav5:"Qəbul",nav6:"Əlaqə",nav7:"Bloq",
-  heroEyebrow:"Baytarlıq klinikası",heroTitle:"Dostlarınızın sağlamlığı — <em>qayğılı əllərdə</em>",heroLead:"Pişiklər, itlər və digər ev heyvanları üçün müayinə, peyvənd, müalicə və cərrahiyyə. Hər bir heyvana sevgi və diqqətlə yanaşırıq.",
+  heroEyebrow:"Baytarlıq klinikası",heroTitle:"Dostlarınızın sağlamlığı — <em>qayğılı əllərdə</em>",heroLead:"Pişik və itlər üçün müayinə, peyvənd, müalicə və cərrahiyyə. Hər bir heyvana sevgi və diqqətlə yanaşırıq.",
   ctaBook:"Qəbula yazıl",b1:"Sevgi ilə müalicə",b2:"Təcrübəli həkim",b3:"Baytarlıq apteki",f1t:"Peyvənd",f1s:"Pişik və itlər üçün",f2t:"Onlayn qəbul",f2s:"Rahat və sürətli",
   svcTitle:"Hər ehtiyac üçün <em>peşəkar qayğı</em>",svcLead:"Profilaktikadan cərrahiyyəyə qədər — dostunuzun sağlam və xoşbəxt həyatı üçün lazım olan hər şey.",
   prdTitle:"Klinikamızın <em>apteki və mağazası</em>",prdLead:"Həkim tərəfindən seçilmiş keyfiyyətli yemlər, dərmanlar və qulluq vasitələri.",prdNote:"Məhsulun mövcudluğunu və qiymətini zəng edərək və ya Instagram vasitəsilə dəqiqləşdirin.",
@@ -861,12 +884,12 @@ const T = {
   v1t:"Qayğı",v1s:"Hər heyvana fərdi yanaşma",v2t:"Peşəkarlıq",v2s:"Dəqiq diaqnoz və müalicə",v3t:"Etibar",v3s:"Açıq və dürüst məsləhət",
   galTitle:"Bizim <em>balaca pasiyentlər</em>",galBtn:"Instagram-da izləyin",
   apTitle:'Qəbula <em style="color:var(--sun)">onlayn</em> yazılın',apLead:"Qəbul yalnız qeydiyyatladır. Xidməti, günü və boş saatı seçin — bir dəqiqəyə rezerv edin. Təcili hallarda zəng edin.",apCall:"Zəng edin və ya yazın",setmore:"Onlayn rezerv",call:"Zəng et",
-  fName:"Adınız",fPhone:"Telefon nömrəniz",fPet:"Heyvanın növü",fPetName:"Heyvanın adı",fService:"Xidmət",fDate:"Tarix",fTime:"Saat",fNote:"Qeyd (şikayət, simptomlar)",fSubmit:"Müraciəti hazırla",closedDay:"Bazar ertəsi və Çərşənbə axşamı klinika bağlıdır. Başqa gün seçin.",bk1:"Nə üçün gəlirsiniz?",bk2:"Gün və saat seçin",bk3:"Əlaqə məlumatları",bkBack:"Geri",bkConfirm:"Rezervi təsdiqlə",bkSending:"Göndərilir…",bkMin:"dəq",bkCall:"Zəng edin",bkCallMsg:"Bu xidmət üçün həkimlə əvvəlcədən danışmaq lazımdır. Zəng edin: ",bkPickDay:"Gün seçin",bkLoading:"Boş saatlar yüklənir…",bkNoSlots:"Bu gün boş saat yoxdur. Başqa gün seçin.",bkTaken:"Bu saat artıq tutulub. Başqa saat seçin.",bkLimit:"Bu nömrə ilə bu gün çox rezerv edilib. Zəng edin.",bkError:"Xəta baş verdi. Yenidən cəhd edin və ya zəng edin.",bkDoneT:"Rezerviniz qəbul edildi!",bkDoneP:"Sizi gözləyirik. Planlar dəyişərsə, zəng edin və ya WhatsApp-a yazın.",bkWaT:"Müraciətiniz hazırdır!",bkWaP:"Göndərmək üçün WhatsApp düyməsini basın. Klinika vaxtı təsdiqləyəcək.",bkNew:"+ Yeni rezerv",sOpen:"İndi açıqdır",sLunch:"Nahar fasiləsi — 15:00-da",sClosed:"İndi bağlıdır",sOpens:"açılır",sToday:"bu gün",sTomorrow:"sabah",sVet:"Həkim",sShop:"Mağaza",sOff:"Bazar ertəsi, çərşənbə axşamı — istirahət",sUntil:"-dək",pSee:"Məhsullara bax",pAll:"Hamısı",pCat:"Pişik",pDog:"İt",pBird:"Quş",pNote:"Mövcudluq və qiyməti zəng edərək dəqiqləşdirin.",mapOpen:"Xəritədə aç →",fErr:"Zəhmət olmasa adınızı və telefon nömrənizi yazın.",anyTime:"İstənilən vaxt",
+  fName:"Adınız",fPhone:"Telefon nömrəniz",fPet:"Heyvanın növü",petNote:"Həkim yalnız pişik və itləri qəbul edir.",fPetName:"Heyvanın adı",fService:"Xidmət",fDate:"Tarix",fTime:"Saat",fNote:"Qeyd (şikayət, simptomlar)",fSubmit:"Müraciəti hazırla",closedDay:"Bazar ertəsi və Çərşənbə axşamı klinika bağlıdır. Başqa gün seçin.",bk1:"Nə üçün gəlirsiniz?",bk2:"Gün və saat seçin",bk3:"Əlaqə məlumatları",bkBack:"Geri",bkConfirm:"Rezervi təsdiqlə",bkSending:"Göndərilir…",bkMin:"dəq",bkCall:"Zəng edin",bkCallMsg:"Bu xidmət üçün həkimlə əvvəlcədən danışmaq lazımdır. Zəng edin: ",bkPickDay:"Gün seçin",bkLoading:"Boş saatlar yüklənir…",bkNoSlots:"Bu gün boş saat yoxdur. Başqa gün seçin.",bkTaken:"Bu saat artıq tutulub. Başqa saat seçin.",bkLimit:"Bu nömrə ilə bu gün çox rezerv edilib. Zəng edin.",bkError:"Xəta baş verdi. Yenidən cəhd edin və ya zəng edin.",bkDoneT:"Rezerviniz qəbul edildi!",bkDoneP:"Sizi gözləyirik. Planlar dəyişərsə, zəng edin və ya WhatsApp-a yazın.",bkWaT:"Müraciətiniz hazırdır!",bkWaP:"Göndərmək üçün WhatsApp düyməsini basın. Klinika vaxtı təsdiqləyəcək.",bkNew:"+ Yeni rezerv",sOpen:"İndi açıqdır",sLunch:"Nahar fasiləsi — 15:00-da",sClosed:"İndi bağlıdır",sOpens:"açılır",sToday:"bu gün",sTomorrow:"sabah",sVet:"Həkim",sShop:"Mağaza",sOff:"Bazar ertəsi, çərşənbə axşamı — istirahət",sUntil:"-dək",pSee:"Məhsullara bax",pAll:"Hamısı",pCat:"Pişik",pDog:"İt",pBird:"Quş",pSearch:"Məhsul axtar: ad, marka, məsələn «Vet Expert» və ya «şampun»",pFound:"Tapılan məhsullar",pNone:"Heç nə tapılmadı. Zəng edin və ya Instagram-da yazın — bəlkə məhsul var, sadəcə saytda yoxdur.",pNote:"Mövcudluq və qiyməti zəng edərək dəqiqləşdirin.",mapOpen:"Xəritədə aç →",fErr:"Zəhmət olmasa adınızı və telefon nömrənizi yazın.",anyTime:"İstənilən vaxt",
   dTitle:"Müraciətiniz hazırdır!",dText:"Göndərmək üçün WhatsApp düyməsini basın. Klinika sizinlə əlaqə saxlayacaq.",dWa:"WhatsApp ilə göndər",dCopy:"Mətni kopyala",dCopied:"Kopyalandı ✓",dBack:"← Formaya qayıt",
   ctTitle:"Bizimlə <em>əlaqə</em>",ctPhone:"Telefon",ctAddr:"Ünvan",ctHours:"İş saatları",copy:"Svetlana-T Baytarlıq Klinikası. Bütün hüquqlar qorunur.",
   msg:{hi:"Salam! Qəbula yazılmaq istəyirəm.",name:"Ad",phone:"Telefon",pet:"Heyvan",petName:"Heyvanın adı",service:"Xidmət",date:"Tarix",time:"Saat",note:"Qeyd"}},
  ru:{brandSub:"ВЕТЕРИНАРНАЯ КЛИНИКА",nav1:"Услуги",nav2:"Товары",nav3:"О нас",nav4:"Галерея",nav5:"Запись",nav6:"Контакты",nav7:"Блог",
-  heroEyebrow:"Ветеринарная клиника",heroTitle:"Здоровье ваших питомцев — <em>в заботливых руках</em>",heroLead:"Осмотр, вакцинация, лечение и хирургия для кошек, собак и других домашних животных. К каждому пациенту — с любовью и вниманием.",
+  heroEyebrow:"Ветеринарная клиника",heroTitle:"Здоровье ваших питомцев — <em>в заботливых руках</em>",heroLead:"Осмотр, вакцинация, лечение и хирургия для кошек и собак. К каждому пациенту — с любовью и вниманием.",
   ctaBook:"Записаться на приём",b1:"Лечим с любовью",b2:"Опытный врач",b3:"Ветаптека",f1t:"Вакцинация",f1s:"Для кошек и собак",f2t:"Онлайн-запись",f2s:"Быстро и удобно",
   svcTitle:"Профессиональная <em>забота</em> для каждого",svcLead:"От профилактики до хирургии — всё, что нужно для здоровой и счастливой жизни вашего друга.",
   prdTitle:"Наша <em>ветаптека и магазин</em>",prdLead:"Качественные корма, препараты и средства ухода, подобранные врачом.",prdNote:"Наличие и цены уточняйте по телефону или в Instagram.",
@@ -874,12 +897,12 @@ const T = {
   v1t:"Забота",v1s:"Индивидуальный подход",v2t:"Профессионализм",v2s:"Точная диагностика и лечение",v3t:"Доверие",v3s:"Честные рекомендации",
   galTitle:"Наши <em>маленькие пациенты</em>",galBtn:"Мы в Instagram",
   apTitle:'Запишитесь <em style="color:var(--sun)">онлайн</em>',apLead:"Приём только по записи. Выберите услугу, день и свободное время — запись за минуту. В срочных случаях звоните.",apCall:"Позвоните или напишите",setmore:"Онлайн-запись",call:"Позвонить",
-  fName:"Ваше имя",fPhone:"Номер телефона",fPet:"Вид животного",fPetName:"Кличка питомца",fService:"Услуга",fDate:"Дата",fTime:"Время",fNote:"Комментарий (жалобы, симптомы)",fSubmit:"Подготовить заявку",closedDay:"По понедельникам и вторникам клиника не работает. Выберите другой день.",bk1:"С чем вы придёте?",bk2:"Выберите день и время",bk3:"Контактные данные",bkBack:"Назад",bkConfirm:"Подтвердить запись",bkSending:"Отправка…",bkMin:"мин",bkCall:"Позвоните",bkCallMsg:"Для этой услуги нужно заранее поговорить с врачом. Позвоните: ",bkPickDay:"Выберите день",bkLoading:"Загружаем свободное время…",bkNoSlots:"На этот день свободного времени нет. Выберите другой день.",bkTaken:"Это время уже занято. Выберите другое.",bkLimit:"С этого номера сегодня уже много записей. Позвоните нам.",bkError:"Произошла ошибка. Попробуйте ещё раз или позвоните.",bkDoneT:"Вы записаны!",bkDoneP:"Ждём вас. Если планы изменятся — позвоните или напишите в WhatsApp.",bkWaT:"Заявка готова!",bkWaP:"Нажмите кнопку WhatsApp, чтобы отправить. Клиника подтвердит время.",bkNew:"+ Новая запись",sOpen:"Сейчас открыто",sLunch:"Обед — до 15:00",sClosed:"Сейчас закрыто",sOpens:"откроемся",sToday:"сегодня",sTomorrow:"завтра",sVet:"Врач",sShop:"Магазин",sOff:"Пн, Вт — выходные",sUntil:"до",pSee:"Смотреть товары",pAll:"Все",pCat:"Кошки",pDog:"Собаки",pBird:"Птицы",pNote:"Наличие и цены уточняйте по телефону.",mapOpen:"Открыть на карте →",fErr:"Пожалуйста, укажите имя и номер телефона.",anyTime:"Любое время",
+  fName:"Ваше имя",fPhone:"Номер телефона",fPet:"Вид животного",petNote:"Врач принимает только кошек и собак.",fPetName:"Кличка питомца",fService:"Услуга",fDate:"Дата",fTime:"Время",fNote:"Комментарий (жалобы, симптомы)",fSubmit:"Подготовить заявку",closedDay:"По понедельникам и вторникам клиника не работает. Выберите другой день.",bk1:"С чем вы придёте?",bk2:"Выберите день и время",bk3:"Контактные данные",bkBack:"Назад",bkConfirm:"Подтвердить запись",bkSending:"Отправка…",bkMin:"мин",bkCall:"Позвоните",bkCallMsg:"Для этой услуги нужно заранее поговорить с врачом. Позвоните: ",bkPickDay:"Выберите день",bkLoading:"Загружаем свободное время…",bkNoSlots:"На этот день свободного времени нет. Выберите другой день.",bkTaken:"Это время уже занято. Выберите другое.",bkLimit:"С этого номера сегодня уже много записей. Позвоните нам.",bkError:"Произошла ошибка. Попробуйте ещё раз или позвоните.",bkDoneT:"Вы записаны!",bkDoneP:"Ждём вас. Если планы изменятся — позвоните или напишите в WhatsApp.",bkWaT:"Заявка готова!",bkWaP:"Нажмите кнопку WhatsApp, чтобы отправить. Клиника подтвердит время.",bkNew:"+ Новая запись",sOpen:"Сейчас открыто",sLunch:"Обед — до 15:00",sClosed:"Сейчас закрыто",sOpens:"откроемся",sToday:"сегодня",sTomorrow:"завтра",sVet:"Врач",sShop:"Магазин",sOff:"Пн, Вт — выходные",sUntil:"до",pSee:"Смотреть товары",pAll:"Все",pCat:"Кошки",pDog:"Собаки",pBird:"Птицы",pSearch:"Поиск товара: название, бренд, например «Vet Expert» или «шампунь»",pFound:"Найдено товаров",pNone:"Ничего не найдено. Позвоните или напишите в Instagram — возможно, товар есть, просто его нет на сайте.",pNote:"Наличие и цены уточняйте по телефону.",mapOpen:"Открыть на карте →",fErr:"Пожалуйста, укажите имя и номер телефона.",anyTime:"Любое время",
   dTitle:"Заявка готова!",dText:"Нажмите кнопку WhatsApp, чтобы отправить. Клиника свяжется с вами.",dWa:"Отправить в WhatsApp",dCopy:"Скопировать текст",dCopied:"Скопировано ✓",dBack:"← Вернуться к форме",
   ctTitle:"<em>Контакты</em>",ctPhone:"Телефон",ctAddr:"Адрес",ctHours:"Часы работы",copy:"Ветеринарная клиника Svetlana-T. Все права защищены.",
   msg:{hi:"Здравствуйте! Хочу записаться на приём.",name:"Имя",phone:"Телефон",pet:"Животное",petName:"Кличка",service:"Услуга",date:"Дата",time:"Время",note:"Комментарий"}},
  en:{brandSub:"VETERINARY CLINIC",nav1:"Services",nav2:"Products",nav3:"About",nav4:"Gallery",nav5:"Appointment",nav6:"Contact",nav7:"Blog",
-  heroEyebrow:"Veterinary clinic",heroTitle:"Your pet's health — <em>in caring hands</em>",heroLead:"Check-ups, vaccinations, treatment and surgery for cats, dogs and other pets. Every patient is treated with love and attention.",
+  heroEyebrow:"Veterinary clinic",heroTitle:"Your pet's health — <em>in caring hands</em>",heroLead:"Check-ups, vaccinations, treatment and surgery for cats and dogs. Every patient is treated with love and attention.",
   ctaBook:"Book an appointment",b1:"Care with love",b2:"Experienced vet",b3:"Vet pharmacy",f1t:"Vaccination",f1s:"For cats and dogs",f2t:"Online booking",f2s:"Quick and easy",
   svcTitle:"Professional <em>care</em> for every need",svcLead:"From prevention to surgery — everything your friend needs for a healthy, happy life.",
   prdTitle:"Our <em>pharmacy & pet shop</em>",prdLead:"Quality food, medicines and care products, chosen by the vet.",prdNote:"Call us or message on Instagram to check availability and prices.",
@@ -887,7 +910,7 @@ const T = {
   v1t:"Care",v1s:"A personal approach",v2t:"Expertise",v2s:"Accurate diagnosis & treatment",v3t:"Trust",v3s:"Honest advice",
   galTitle:"Our <em>little patients</em>",galBtn:"Follow on Instagram",
   apTitle:'Book <em style="color:var(--sun)">online</em>',apLead:"Visits are by appointment only. Pick a service, a day and a free time — booking takes a minute. For emergencies, please call.",apCall:"Call or message us",setmore:"Book online",call:"Call now",
-  fName:"Your name",fPhone:"Phone number",fPet:"Type of pet",fPetName:"Pet's name",fService:"Service",fDate:"Date",fTime:"Time",fNote:"Notes (complaints, symptoms)",fSubmit:"Prepare request",closedDay:"The clinic is closed on Mondays and Tuesdays. Please pick another day.",bk1:"What is the visit for?",bk2:"Pick a day and time",bk3:"Your details",bkBack:"Back",bkConfirm:"Confirm booking",bkSending:"Sending…",bkMin:"min",bkCall:"Call us",bkCallMsg:"This service needs a quick talk with the vet first. Please call: ",bkPickDay:"Pick a day",bkLoading:"Loading free times…",bkNoSlots:"No free times on this day. Please pick another day.",bkTaken:"That time was just taken. Please pick another.",bkLimit:"Too many bookings from this number today. Please call us.",bkError:"Something went wrong. Please try again or call us.",bkDoneT:"You're booked!",bkDoneP:"See you soon. If your plans change, please call or message us on WhatsApp.",bkWaT:"Your request is ready!",bkWaP:"Tap the WhatsApp button to send it. The clinic will confirm the time.",bkNew:"+ New booking",sOpen:"Open now",sLunch:"Lunch break — back at 15:00",sClosed:"Closed now",sOpens:"opens",sToday:"today",sTomorrow:"tomorrow",sVet:"Vet",sShop:"Shop",sOff:"Closed Mon & Tue",sUntil:"until",pSee:"See products",pAll:"All",pCat:"Cats",pDog:"Dogs",pBird:"Birds",pNote:"Call to check availability and prices.",mapOpen:"Open in Maps →",fErr:"Please enter your name and phone number.",anyTime:"Any time",
+  fName:"Your name",fPhone:"Phone number",fPet:"Type of pet",petNote:"Our vet sees cats and dogs only.",fPetName:"Pet's name",fService:"Service",fDate:"Date",fTime:"Time",fNote:"Notes (complaints, symptoms)",fSubmit:"Prepare request",closedDay:"The clinic is closed on Mondays and Tuesdays. Please pick another day.",bk1:"What is the visit for?",bk2:"Pick a day and time",bk3:"Your details",bkBack:"Back",bkConfirm:"Confirm booking",bkSending:"Sending…",bkMin:"min",bkCall:"Call us",bkCallMsg:"This service needs a quick talk with the vet first. Please call: ",bkPickDay:"Pick a day",bkLoading:"Loading free times…",bkNoSlots:"No free times on this day. Please pick another day.",bkTaken:"That time was just taken. Please pick another.",bkLimit:"Too many bookings from this number today. Please call us.",bkError:"Something went wrong. Please try again or call us.",bkDoneT:"You're booked!",bkDoneP:"See you soon. If your plans change, please call or message us on WhatsApp.",bkWaT:"Your request is ready!",bkWaP:"Tap the WhatsApp button to send it. The clinic will confirm the time.",bkNew:"+ New booking",sOpen:"Open now",sLunch:"Lunch break — back at 15:00",sClosed:"Closed now",sOpens:"opens",sToday:"today",sTomorrow:"tomorrow",sVet:"Vet",sShop:"Shop",sOff:"Closed Mon & Tue",sUntil:"until",pSee:"See products",pAll:"All",pCat:"Cats",pDog:"Dogs",pBird:"Birds",pSearch:"Search products: name, brand, e.g. “Vet Expert” or “shampoo”",pFound:"Products found",pNone:"Nothing found. Call us or message on Instagram — we may have it even if it isn’t listed here.",pNote:"Call to check availability and prices.",mapOpen:"Open in Maps →",fErr:"Please enter your name and phone number.",anyTime:"Any time",
   dTitle:"Your request is ready!",dText:"Tap the WhatsApp button to send it. The clinic will get back to you.",dWa:"Send via WhatsApp",dCopy:"Copy text",dCopied:"Copied ✓",dBack:"← Back to form",
   ctTitle:"Get in <em>touch</em>",ctPhone:"Phone",ctAddr:"Address",ctHours:"Opening hours",copy:"Svetlana-T Veterinary Clinic. All rights reserved.",
   msg:{hi:"Hello! I'd like to book an appointment.",name:"Name",phone:"Phone",pet:"Pet",petName:"Pet's name",service:"Service",date:"Date",time:"Time",note:"Notes"}}
@@ -958,7 +981,7 @@ function render(){
 function setLang(l){
   try{ localStorage.setItem("vetLang", l); }catch(e){}
   if(location.protocol.startsWith("http") && l !== (PATH_LANG || "az")){ location.href = LANG_URL[l] + location.hash; return; }   // each language has its own address (for Google)
-  lang = l; render(); renderSchedule(); renderPm();
+  lang = l; render(); renderSchedule(); renderPm(); renderSearch();
 }
 $$(".langs [data-lang]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); setLang(b.dataset.lang); }));
 // visitors who picked Russian/English before get sent to that version when they open the main address
@@ -1188,9 +1211,34 @@ function renderSchedule(){
 renderSchedule(); setInterval(renderSchedule, 60000);
 
 
+// ---------- product search (all categories) ----------
+const PET_IC = { c:"🐱", d:"🐶", b:"🦜" };
+const PS = { q:"", f:"all" };
+const norm = v => (v || "").toLocaleLowerCase().replace(/[ə]/g,"e").replace(/[ı]/g,"i").replace(/[ö]/g,"o").replace(/[ü]/g,"u").replace(/[ş]/g,"s").replace(/[ç]/g,"c").replace(/[ğ]/g,"g").replace(/ё/g,"е");
+const PS_ALL = PRODUCTS.flatMap((c, ci) => c.items.map(x => ({ x, ci, hay: norm([x.n, x.az, x.ru, x.en, c.az[0], c.ru[0], c.en[0], ...c.az[2]].join(" ")) })));
+function renderSearch(){
+  const t = T[lang];
+  $("#pq").placeholder = t.pSearch;
+  $("#pchips").innerHTML = [["all", t.pAll], ["c", "🐱 " + t.pCat], ["d", "🐶 " + t.pDog], ["b", "🦜 " + t.pBird]].map(([k, l]) => `<button type="button" data-pf="${k}" class="${PS.f === k ? "on" : ""}">${l}</button>`).join("");
+  const words = norm(PS.q).split(/\s+/).filter(w => w.length > 1), active = words.length || PS.f !== "all";
+  $("#pqX").hidden = !PS.q; $("#psr").hidden = !active; $("#prdGrid").hidden = !!active;
+  if(!active) return;
+  const hits = PS_ALL.filter(h => (PS.f === "all" || h.x.p.includes(PS.f)) && words.every(w => h.hay.includes(w)));
+  $("#psrN").textContent = hits.length ? `${t.pFound}: ${hits.length}` : t.pNone;
+  const img = hits.filter(h => h.x.img), no = hits.filter(h => !h.x.img), pets = x => [...x.p].map(k => PET_IC[k]).join(" ");
+  $("#psrList").innerHTML =
+    (img.length ? `<div class="pm-cards">${img.map(({x, ci}) => `<button type="button" class="pc" data-img="/images/products/${x.img}.jpg" data-name="${x.n}"><img src="/images/products/${x.img}.jpg" alt="${x.n}" loading="lazy"><span class="pc-tx"><i>${PRODUCTS[ci][lang][0]}</i><b>${x.n}</b><small>${x[lang]}</small><em>${pets(x)}</em></span><span class="zoom" aria-hidden="true">⤢</span></button>`).join("")}</div>` : "") +
+    (no.length ? `<ul class="pm-rows">${no.map(({x, ci}) => `<li><span class="th">${pets(x)}</span><span class="tx"><b>${x.n}</b><small>${PRODUCTS[ci][lang][0]} · ${x[lang]}</small></span></li>`).join("")}</ul>` : "");
+}
+let psT;
+$("#pq").addEventListener("input", e => { clearTimeout(psT); psT = setTimeout(() => { PS.q = e.target.value; renderSearch(); }, 120); });
+$("#pqX").addEventListener("click", () => { $("#pq").value = ""; PS.q = ""; renderSearch(); $("#pq").focus(); });
+$("#pchips").addEventListener("click", e => { const b = e.target.closest("[data-pf]"); if(b){ PS.f = b.dataset.pf; renderSearch(); } });
+$("#psrList").addEventListener("click", e => { const pc = e.target.closest(".pc"); if(pc) openImg(pc.dataset.img, pc.dataset.name); });
+renderSearch();
+
 // ---------- product category modal ----------
 const PM = { i:null, f:"all" };
-const PET_IC = { c:"🐱", d:"🐶", b:"🦜" };
 function renderPm(){
   if(PM.i == null) return;
   const t = T[lang], p = PRODUCTS[PM.i];

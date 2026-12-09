@@ -26,16 +26,19 @@ Hansı əlavə peyvəndin lazım olduğunu həkimlə birlikdə qərarlaşdırır
 
 ## Küçük cədvəli adətən necə olur
 
-Küçük ilk həftələrdə anasının südü ilə qoruyucu antitellər alır. Bu antitellər tədricən azalır, amma qaldıqca peyvəndin təsirinə mane ola bilər. Ona görə də küçüyə peyvənd bir neçə dəfə vurulur:
+Küçük ilk həftələrdə anasının südü ilə qoruyucu antitellər alır. Bu antitellər tədricən azalır, amma qaldıqca peyvəndin təsirinə mane ola bilər. Ona görə də küçüyə peyvənd bir neçə dəfə vurulur.
 
-- Peyvəndlər adətən **6–8 həftəlikdən** başlayır.
-- Hər **2–4 həftədən** bir təkrarlanır, ta ki küçük təxminən **16 həftəlik və ya bir az böyük** olana qədər.
-- Quduzluq peyvəndi adətən təxminən **12 həftəlikdən** sonra vurulur. Dəqiq vaxtı həkim yerli tələblərə görə deyəcək.
-- Sonra 6 aylıqda və ya 1 yaşında **gücləndirici doza** vurulur.
+Klinikamızın həkimi Svetlana xanımın tövsiyə etdiyi cədvəl:
+
+- **Birinci peyvənd** — təxminən **2 aylıqda**, küçüyün çəkisi **1 kq və ya ona yaxın** olanda.
+- **Təkrar peyvənd (revaksinasiya)** — birincidən **21–28 gün** sonra.
+- **İllik peyvənd** — ikinci peyvənddən **9 ay** sonra.
+- Sonra **ildə bir dəfə**, təxminən hər il eyni vaxtda.
+- Quduzluq peyvəndini həkim yaşa və yerli tələblərə uyğun olaraq cədvələ daxil edəcək.
 
 ## Yetkin itdə gücləndirici doza
 
-Peyvəndin yaratdığı qoruma zamanla azalır, ona görə də yetkin itə vaxtaşırı təkrar peyvənd lazımdır. Müxtəlif peyvəndlərin müddəti fərqlidir: bəziləri hər il, bəziləri daha nadir təkrarlanır. Cədvəli həkim peyvəndin növünə görə qurur. Hər peyvəndi pasporta yazdırın və növbəti tarixi qeyd edin.
+Peyvəndin yaratdığı qoruma zamanla azalır, ona görə də yetkin itə **ildə bir dəfə**, təxminən hər il eyni vaxtda təkrar peyvənd vurulur. Hər peyvəndi pasporta yazdırın və növbəti tarixi qeyd edin.
 
 ## Kurs bitənə qədər gəzintilər
 

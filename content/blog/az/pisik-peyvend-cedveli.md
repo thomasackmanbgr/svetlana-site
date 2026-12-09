@@ -22,12 +22,14 @@ Bəli, adətən lazımdır. Panleykopeniya virusu çox davamlıdır və evə aya
 
 ## Bala pişikdə cədvəl adətən necə olur
 
-Bala pişik ilk həftələrdə anasının südü ilə müəyyən qoruyucu antitellər alır. Bu antitellər tədricən azalır, amma eyni zamanda peyvəndin təsirinə də mane ola bilər. Ona görə də bala pişiyə bir dəfə yox, bir neçə dəfə peyvənd vurulur:
+Bala pişik ilk həftələrdə anasının südü ilə müəyyən qoruyucu antitellər alır. Bu antitellər tədricən azalır, amma eyni zamanda peyvəndin təsirinə də mane ola bilər. Ona görə də bala pişiyə bir dəfə yox, bir neçə dəfə peyvənd vurulur.
 
-- Peyvəndlər adətən **6–8 həftəlikdən** başlayır.
-- Sonra hər **2–4 həftədən** bir təkrarlanır, ta ki bala pişik təxminən **16 həftəlik və ya bir az böyük** olana qədər.
-- Bundan sonra adətən 6 aylıqda və ya 1 yaşında **gücləndirici (buster) doza** vurulur.
-- Yetkin pişikdə növbəti peyvəndlərin nə qədər tez-tez vurulacağını həkim peyvəndin növünə və pişiyin həyat tərzinə görə müəyyən edir.
+Klinikamızın həkimi Svetlana xanımın tövsiyə etdiyi cədvəl:
+
+- **Birinci peyvənd** — təxminən **2 aylıqda**, bala pişiyin çəkisi **1 kq və ya ona yaxın** olanda.
+- **Təkrar peyvənd (revaksinasiya)** — birincidən **21–28 gün** sonra.
+- **İllik peyvənd** — ikinci peyvənddən **9 ay** sonra.
+- Sonra **ildə bir dəfə**, təxminən hər il eyni vaxtda.
 
 Bütün kurs bitənə qədər bala pişik tam qorunmuş sayılmır. Ona görə də bu müddətdə onu peyvəndi bilinməyən heyvanlardan uzaq saxlamaq daha yaxşıdır.
 

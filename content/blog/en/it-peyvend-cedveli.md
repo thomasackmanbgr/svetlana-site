@@ -26,16 +26,19 @@ You decide which extra vaccines make sense together with your vet.
 
 ## How a puppy's schedule usually works
 
-In the first weeks, puppies get protective antibodies from their mother's milk. These fade over time, but while they're present they can stop a vaccine from working properly. That's why puppies are vaccinated several times:
+In the first weeks, puppies get protective antibodies from their mother's milk. These fade over time, but while they're present they can stop a vaccine from working properly. That's why puppies are vaccinated several times.
 
-- Vaccinations usually start at **6–8 weeks**.
-- They're repeated every **2–4 weeks** until the puppy is about **16 weeks old or a little older**.
-- The rabies vaccine is usually given from about **12 weeks**. Your vet will advise on the exact timing and local requirements.
-- A **booster** then follows at 6 months or 1 year.
+The schedule our vet, Svetlana khanum, recommends:
+
+- **First vaccine** at about **2 months**, when the puppy weighs **around 1 kg or close to it**.
+- **Second vaccine (booster)** **21–28 days** after the first.
+- **Annual vaccine** **9 months** after the second.
+- Then **once a year**, at roughly the same time each year.
+- Your vet will add the rabies vaccine to the plan based on the puppy's age and local requirements.
 
 ## Boosters for adult dogs
 
-Protection from vaccines fades over time, so adult dogs need repeat vaccinations. Different vaccines last for different lengths of time: some are given every year, others less often. Your vet plans the schedule based on the type of vaccine. Have every vaccine recorded in the passport and note the date of the next one.
+Protection from vaccines fades over time, so adult dogs are vaccinated **once a year**, at roughly the same time each year. Have every vaccine recorded in the passport and note the date of the next one.
 
 ## Walks before the course is finished
 
