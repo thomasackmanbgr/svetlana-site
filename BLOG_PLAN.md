@@ -38,12 +38,12 @@ that helps them care for their pet and know when to come to the clinic.
 - 2026-12-07 pisik-peyvend-cedveli (cat vaccinations: why, which diseases, how the schedule usually works)
 - 2026-12-07 it-peyvend-cedveli (dog vaccinations incl. rabies: general schedule, booster idea)
 - 2026-12-07 bire-ve-gene (fleas and ticks: signs, why year-round prevention, see a vet for products)
+- 2026-12-14 qurd-dermani (worming: why indoor pets need it too, signs of worms)
+- 2026-12-14 sterilizasiya-suallar (spay/neuter: common questions, recovery care at home)
+- 2026-12-14 emeliyyatdan-sonra-qulluq (care after surgery: collar, wound, rest, warning signs)
 
 ## Topics to write (in this order)
 
-- qurd-dermani (worming: why indoor pets need it too, signs of worms)
-- sterilizasiya-suallar (spay/neuter: common questions, recovery care at home)
-- emeliyyatdan-sonra-qulluq (care after surgery: collar, wound, rest, warning signs)
 - pisik-qusma-ne-vaxt-tecili (cat vomiting: when it's normal-ish and when it's urgent)
 - it-ishal (dog diarrhoea: warning signs, when to see a vet today)
 - pisik-tualet-problemi (cat not using the litter box / straining — male cat urinary blockage is an emergency)
