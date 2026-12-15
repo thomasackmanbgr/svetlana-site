@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Copies src/base.html to index.html, makes /ru/index.html and /en/index.html from it (the Azerbaijani page), builds the blog (blog.py) and refreshes sitemap.xml.
+"""Copies src/base.html to index.html, makes /ru/, /en/ and /uz/ index.html from it (the Azerbaijani page), builds the blog (blog.py) and refreshes sitemap.xml.
 Run after every change to src/base.html:   python3 build.py
-Each language gets its own address so Google can index all three."""
+Each language gets its own address so Google can index all four."""
 import re, datetime, pathlib, blog
 
 ROOT = pathlib.Path(__file__).parent
@@ -20,6 +20,10 @@ PAGES = {
     title="Svetlana-T Veterinary Clinic — Baku | Vet, vaccinations, ultrasound",
     desc="Svetlana-T veterinary clinic in Baku: check-ups, vaccinations, ultrasound, lab tests, spaying and surgery for cats and dogs. Vet pharmacy and pet food. Book online: 050 653 08 77",
     og="Svetlana-T Veterinary Clinic — Baku", locale="en_US"),
+  "uz": dict(
+    title="Svetlana-T veterinariya klinikasi — Boku | Veterinar, emlash, UZI",
+    desc="Svetlana-T veterinariya klinikasi, Boku: mushuk va itlar uchun koʻrik, emlash, UZI, tahlillar, sterilizatsiya va jarrohlik. Veterinariya dorixonasi va yemlar. Onlayn yozilish: 050 653 08 77",
+    og="Svetlana-T veterinariya klinikasi — Boku", locale="uz_UZ"),
 }
 
 def sub1(pattern, repl, text):
@@ -44,7 +48,7 @@ for code, p in PAGES.items():
     (ROOT / code / "index.html").write_text(h, encoding="utf-8")
 
 today = datetime.date.today().isoformat()
-urls = "".join(f"\n  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for u in ["/", "/ru/", "/en/"] + blog.build())
+urls = "".join(f"\n  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for u in ["/", "/ru/", "/en/", "/uz/"] + blog.build())
 # plain format on purpose: language alternates live in each page's <head> (hreflang links)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}\n</urlset>\n', encoding="utf-8")
-print("built: /ru/ /en/ + sitemap.xml")
+print("built: /ru/ /en/ /uz/ + sitemap.xml")
