@@ -24,7 +24,7 @@ PHONE_TXT, PHONE_TEL = "050 653 08 77", "+994506530877"
 
 def index_path(lang): return "/bloq/" if lang == "az" else f"/{lang}/blog/"
 def post_path(lang, slug): return f"{index_path(lang)}{slug}/"
-def home_path(lang): return "/" if lang == "az" else f"/{lang}/"
+def home_path(lang): return "/" if lang == "en" else f"/{lang}/"
 
 UI = {
   "az": dict(blog="Bloq", title="Faydalı yazılar — Svetlana-T Baytarlıq Klinikası",

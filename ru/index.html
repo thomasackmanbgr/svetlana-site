@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
-<link rel="alternate" hreflang="az" href="https://svetlanatbaytarliq.com/">
+<link rel="alternate" hreflang="az" href="https://svetlanatbaytarliq.com/az/">
 <link rel="alternate" hreflang="ru" href="https://svetlanatbaytarliq.com/ru/">
-<link rel="alternate" hreflang="en" href="https://svetlanatbaytarliq.com/en/">
+<link rel="alternate" hreflang="en" href="https://svetlanatbaytarliq.com/">
 <link rel="alternate" hreflang="uz" href="https://svetlanatbaytarliq.com/uz/">
 <link rel="alternate" hreflang="x-default" href="https://svetlanatbaytarliq.com/">
 <meta property="og:image" content="https://svetlanatbaytarliq.com/images/dog-pomeranian.jpg">
@@ -511,7 +511,7 @@ footer .langs{background:transparent;border-color:#33504a}
   </nav>
   <div class="nav-right">
    <div class="langs" role="group" aria-label="Language">
-    <a href="/" data-lang="az" hreflang="az">AZ</a><a href="/ru/" data-lang="ru" hreflang="ru">RU</a><a href="/en/" data-lang="en" hreflang="en">EN</a><a href="/uz/" data-lang="uz" hreflang="uz">UZ</a>
+    <a href="/" data-lang="en" hreflang="en">EN</a><a href="/az/" data-lang="az" hreflang="az">AZ</a><a href="/ru/" data-lang="ru" hreflang="ru">RU</a><a href="/uz/" data-lang="uz" hreflang="uz">UZ</a>
    </div>
    <a class="btn btn-teal nav-call tel"><svg><use href="#i-phone"/></svg><span class="phone-txt"></span></a>
    <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -707,7 +707,7 @@ footer .langs{background:transparent;border-color:#33504a}
   </a>
   <span>© <span id="yr"></span> <span data-i="copy">Svetlana Baytarlıq Klinikası. Bütün hüquqlar qorunur.</span></span>
   <div class="langs" role="group" aria-label="Language">
-   <a href="/" data-lang="az" hreflang="az">AZ</a><a href="/ru/" data-lang="ru" hreflang="ru">RU</a><a href="/en/" data-lang="en" hreflang="en">EN</a><a href="/uz/" data-lang="uz" hreflang="uz">UZ</a>
+   <a href="/" data-lang="en" hreflang="en">EN</a><a href="/az/" data-lang="az" hreflang="az">AZ</a><a href="/ru/" data-lang="ru" hreflang="ru">RU</a><a href="/uz/" data-lang="uz" hreflang="uz">UZ</a>
   </div>
  </div>
 </footer>
@@ -932,9 +932,9 @@ const T = {
   msg:{hi:"Assalomu alaykum! Qabulga yozilmoqchiman.",name:"Ism",phone:"Telefon",pet:"Hayvon",petName:"Hayvonning ismi",service:"Xizmat",date:"Sana",time:"Vaqt",note:"Izoh"}}
 };
 
-const PATH_LANG = /^\/(ru|en|uz)(\/|$)/.exec(location.pathname)?.[1] || null;
-const LANG_URL = { az:"/", ru:"/ru/", en:"/en/", uz:"/uz/" };
-let lang = PATH_LANG || "az";
+const PATH_LANG = /^\/(az|ru|en|uz)(\/|$)/.exec(location.pathname)?.[1] || null;
+const LANG_URL = { en:"/", az:"/az/", ru:"/ru/", uz:"/uz/" };   // English is the main page
+let lang = PATH_LANG || "en";
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -996,12 +996,12 @@ function render(){
 
 function setLang(l){
   try{ localStorage.setItem("vetLang", l); }catch(e){}
-  if(location.protocol.startsWith("http") && l !== (PATH_LANG || "az")){ location.href = LANG_URL[l] + location.hash; return; }   // each language has its own address (for Google)
+  if(location.protocol.startsWith("http") && l !== (PATH_LANG || "en")){ location.href = LANG_URL[l] + location.hash; return; }   // each language has its own address (for Google)
   lang = l; render(); renderSchedule(); renderPm(); renderSearch();
 }
 $$(".langs [data-lang]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); setLang(b.dataset.lang); }));
 // visitors who picked Russian/English before get sent to that version when they open the main address
-try{ const s = localStorage.getItem("vetLang"); if(!PATH_LANG && T[s] && s !== "az" && location.protocol.startsWith("http") && !/bot|crawl|spider/i.test(navigator.userAgent)) location.replace(LANG_URL[s] + location.hash); }catch(e){}
+try{ const s = localStorage.getItem("vetLang"); if(!PATH_LANG && T[s] && s !== "en" && location.protocol.startsWith("http") && !/bot|crawl|spider/i.test(navigator.userAgent)) location.replace(LANG_URL[s] + location.hash); }catch(e){}
 
 // ================= booking wizard =================
 const BK = { step:1, pet:0, svc:null, date:null, time:null, cache:{}, result:null };
