@@ -41,12 +41,12 @@ that helps them care for their pet and know when to come to the clinic.
 - 2026-12-14 qurd-dermani (worming: why indoor pets need it too, signs of worms)
 - 2026-12-14 sterilizasiya-suallar (spay/neuter: common questions, recovery care at home)
 - 2026-12-14 emeliyyatdan-sonra-qulluq (care after surgery: collar, wound, rest, warning signs)
+- 2026-12-21 pisik-qusma-ne-vaxt-tecili (cat vomiting: when it's normal-ish and when it's urgent)
+- 2026-12-21 it-ishal (dog diarrhoea: warning signs, when to see a vet today)
+- 2026-12-21 pisik-tualet-problemi (cat not using the litter box / straining — male cat urinary blockage is an emergency)
 
 ## Topics to write (in this order)
 
-- pisik-qusma-ne-vaxt-tecili (cat vomiting: when it's normal-ish and when it's urgent)
-- it-ishal (dog diarrhoea: warning signs, when to see a vet today)
-- pisik-tualet-problemi (cat not using the litter box / straining — male cat urinary blockage is an emergency)
 - qulaq-genesi (ear mites: signs, why microscopy confirms it)
 - deri-qasinmasi (itchy skin and hair loss: common causes, why diagnosis matters)
 - dis-dasi (dental tartar: bad breath, scaling, home tooth care)
