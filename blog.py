@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Blog for svetlanatbaytarliq.com — called by build.py (no need to run it separately).
 
-Posts: content/blog/<lang>/<slug>.md  (lang = az, ru, en, uz; the same post uses the same slug in every language).
+Posts: content/blog/<lang>/<slug>.md  (lang = az, ru, en; the same post uses the same slug in every language).
 Header:
   ---
   title: ...
@@ -12,19 +12,19 @@ Header:
 Markdown: ## / ### headings, paragraphs, - and 1. lists, **bold**, *italic*, [text](url), > quote,
 [[book]] (appointment box). Posts dated in the future are skipped until a build on/after that date.
 
-Writes: /bloq/ (AZ list) + /bloq/<slug>/, /ru/blog/ + /ru/blog/<slug>/, /en/blog/ + /en/blog/<slug>/, /uz/blog/ + /uz/blog/<slug>/.
+Writes: /bloq/ (AZ list) + /bloq/<slug>/, /ru/blog/ + /ru/blog/<slug>/, /en/blog/ + /en/blog/<slug>/.
 """
 import datetime, html, json, pathlib, re, shutil
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://svetlanatbaytarliq.com"
 CONTENT = ROOT / "content" / "blog"
-LANGS = ["az", "ru", "en", "uz"]
+LANGS = ["az", "ru", "en"]
 PHONE_TXT, PHONE_TEL = "050 653 08 77", "+994506530877"
 
 def index_path(lang): return "/bloq/" if lang == "az" else f"/{lang}/blog/"
 def post_path(lang, slug): return f"{index_path(lang)}{slug}/"
-def home_path(lang): return "/" if lang == "en" else f"/{lang}/"
+def home_path(lang): return "/" if lang == "az" else f"/{lang}/"
 
 UI = {
   "az": dict(blog="Bloq", title="Faydalı yazılar — Svetlana-T Baytarlıq Klinikası",
@@ -51,21 +51,11 @@ UI = {
              box_b="Book an appointment", note="This article is general information and doesn't replace a vet's examination. If anything about your pet worries you, please see a vet.",
              months=["January","February","March","April","May","June","July","August","September","October","November","December"],
              clinic="Svetlana-T Veterinary Clinic"),
-  "uz": dict(blog="Blog", title="Foydali maqolalar — Svetlana-T veterinariya klinikasi",
-             h1="Uy hayvonlari egalari uchun foydali maqolalar",
-             sub="Mushuk va itlar sogʻligʻi, emlash, ovqatlantirish va parvarish haqida veterinarlarimizdan oddiy maslahatlar.",
-             back="Barcha maqolalar", home="Bosh sahifa", empty="Tez orada bu yerda ilk maqolalar paydo boʻladi.",
-             box_t="Uy hayvoningizni koʻrikka olib keling", box_p="Shifokor qabuli: chorshanba–shanba, 11:00–16:00. Mahammad Hadi koʻchasi 68, Boku.",
-             box_b="Qabulga yozilish", note="Bu maqola umumiy maʼlumot uchun va veterinar koʻrigini almashtirmaydi. Hayvoningiz holatida sizni biror narsa bezovta qilsa, shifokorga murojaat qiling.",
-             months=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],
-             clinic="Svetlana-T veterinariya klinikasi"),
 }
 
 def fmt_date(d, lang):
     y, m, dd = (int(x) for x in d.split("-"))
     mon = UI[lang]["months"][m - 1]
-    if lang == "uz":
-        return f"{y}-yil {dd}-{mon}"
     return f"{mon} {dd}, {y}" if lang == "en" else f"{dd} {mon} {y}"
 
 def load(today):
@@ -97,7 +87,7 @@ def inline(s, lang, live):
     s = re.sub(r"(^|[^*])\*([^*\n]+)\*", r"\1<em>\2</em>", s)
     def link(m):
         t, u = m.group(1), html.unescape(m.group(2))
-        bm = re.fullmatch(r"/(?:bloq|ru/blog|en/blog|uz/blog)/([\w-]+)/?", u)
+        bm = re.fullmatch(r"/(?:bloq|ru/blog|en/blog)/([\w-]+)/?", u)
         if bm and bm.group(1) not in live:
             return t
         ext = u.startswith("http")

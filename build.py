@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Makes the pages from src/base.html (Azerbaijani texts): / = English (main), /az/, /ru/, /uz/; builds the blog (blog.py) and refreshes sitemap.xml.
+"""Makes the pages from src/base.html (Azerbaijani texts): / = Azerbaijani (main), /ru/, /en/; builds the blog (blog.py) and refreshes sitemap.xml.
 Run after every change to src/base.html:   python3 build.py
 Each language gets its own address so Google can index all four."""
 import re, datetime, pathlib, blog
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://svetlanatbaytarliq.com"
-# src/base.html holds the Azerbaijani texts; English is the main page (/), Azerbaijani lives at /az/
+# src/base.html holds the Azerbaijani texts; Azerbaijani is the main page (/), English is at /en/, Russian at /ru/
 src = (ROOT / "src" / "base.html").read_text(encoding="utf-8")
 m = lambda pat: re.search(pat, src, re.S).group(1)
 AZ = dict(title=m(r"<title>(.*?)</title>"), desc=m(r'<meta name="description" content="([^"]*)">'),
@@ -22,10 +22,6 @@ PAGES = {
     title="Svetlana-T Veterinary Clinic — Baku | Vet, vaccinations, ultrasound",
     desc="Svetlana-T veterinary clinic in Baku: check-ups, vaccinations, ultrasound, lab tests, spaying and surgery for cats and dogs. Vet pharmacy and pet food. Book online: 050 653 08 77",
     og="Svetlana-T Veterinary Clinic — Baku", locale="en_US"),
-  "uz": dict(
-    title="Svetlana-T veterinariya klinikasi — Boku | Veterinar, emlash, UZI",
-    desc="Svetlana-T veterinariya klinikasi, Boku: mushuk va itlar uchun koʻrik, emlash, UZI, tahlillar, sterilizatsiya va jarrohlik. Veterinariya dorixonasi va yemlar. Onlayn yozilish: 050 653 08 77",
-    og="Svetlana-T veterinariya klinikasi — Boku", locale="uz_UZ"),
 }
 
 def sub1(pattern, repl, text):
@@ -35,7 +31,7 @@ def sub1(pattern, repl, text):
 
 BLOG = {"az": "/bloq/"}
 for code, p in PAGES.items():
-    path = "/" if code == "en" else f"/{code}/"
+    path = "/" if code == "az" else f"/{code}/"
     url = SITE + path
     h = src
     h = sub1(r'<html lang="az">', f'<html lang="{code}">', h)
@@ -52,15 +48,15 @@ for code, p in PAGES.items():
     out.parent.mkdir(exist_ok=True)
     out.write_text(h, encoding="utf-8")
 
-# the old English address /en/ now points to the main page
-(ROOT / "en" / "index.html").write_text(f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/">
-<link rel="canonical" href="{SITE}/"><title>Svetlana-T Veterinary Clinic</title></head>
+# /az/ (the address while English was the main page) points to the main page
+(ROOT / "az" / "index.html").write_text(f'''<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/">
+<link rel="canonical" href="{SITE}/"><title>Svetlana-T Baytarlıq Klinikası</title></head>
 <body><script>location.replace("/" + location.hash)</script><a href="/">svetlanatbaytarliq.com</a></body></html>
 ''', encoding="utf-8")
 
 today = datetime.date.today().isoformat()
-urls = "".join(f"\n  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for u in ["/", "/az/", "/ru/", "/uz/"] + blog.build())
+urls = "".join(f"\n  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for u in ["/", "/ru/", "/en/"] + blog.build())
 # plain format on purpose: language alternates live in each page's <head> (hreflang links)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}\n</urlset>\n', encoding="utf-8")
-print("built: / (EN), /az/, /ru/, /uz/ + sitemap.xml")
+print("built: / (AZ), /ru/, /en/ + sitemap.xml")
