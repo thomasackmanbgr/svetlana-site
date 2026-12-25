@@ -44,12 +44,12 @@ that helps them care for their pet and know when to come to the clinic.
 - 2026-12-21 pisik-qusma-ne-vaxt-tecili (cat vomiting: when it's normal-ish and when it's urgent)
 - 2026-12-21 it-ishal (dog diarrhoea: warning signs, when to see a vet today)
 - 2026-12-21 pisik-tualet-problemi (cat not using the litter box / straining — male cat urinary blockage is an emergency)
+- 2026-12-24 qulaq-genesi (ear mites: signs, why microscopy confirms it)
+- 2026-12-24 deri-qasinmasi (itchy skin and hair loss: common causes, why diagnosis matters)
+- 2026-12-24 dis-dasi (dental tartar: bad breath, scaling, home tooth care)
 
 ## Topics to write (in this order)
 
-- qulaq-genesi (ear mites: signs, why microscopy confirms it)
-- deri-qasinmasi (itchy skin and hair loss: common causes, why diagnosis matters)
-- dis-dasi (dental tartar: bad breath, scaling, home tooth care)
 - qisda-ev-heyvanlari (winter care for pets in Baku: cold, wind, antifreeze danger)
 - yayda-istivurma (heatstroke in summer: signs and first steps, then vet)
 - pisik-ucun-zeherli-bitkiler (plants and foods toxic to cats — only well-established ones like lilies)
